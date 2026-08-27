@@ -297,14 +297,24 @@ $(document).ready(() => {
             break;
         case "gelbooru.com":
             if (!isPath("/index.php") || !isSearch(/^\?page=post&s=view&id=(\d+)/)) break;
+
             queries = [
-                "#tag-list a[href*='page=post']",
-                `#tag-list .tag-type-copyright a[href*='page=post'],
-                 #tag-list .tag-type-character a[href*='page=post'],
-                 #tag-list .tag-type-artist a[href*='page=post']`,
+                "#tag-list li a[href*='page=post&s=list&tags=']",
+                `#tag-list li.tag-type-copyright a[href*='page=post&s=list&tags='],
+                 #tag-list li.tag-type-character a[href*='page=post&s=list&tags='],
+                 #tag-list li.tag-type-artist a[href*='page=post&s=list&tags=']`,
             ];
+
+            const isDarkMode = /(?:^|;\s*)dark_mode=kthx(?:;|$)/.test(document.cookie);
+
             addButtons({
-                container: "#tag-list > div",
+                container: "#tag-list",
+                subContainer: "<li style='list-style: none; margin: 0 0 10px 0;'></li>",
+                inserting: "prepend",
+                css: {
+                    margin: "0 4px 0 0",
+                },
+                color: isDarkMode ? "white" : "black",
             });
             break;
         case "e-shuushuu.net":
